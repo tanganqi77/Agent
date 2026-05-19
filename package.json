@@ -1,0 +1,13 @@
+{
+  "name": "zhinenti",
+  "version": "1.0.0",
+  "description": "极简待办任务智能体",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve",
+    "build": "echo 'Build completed'"
+  },
+  "keywords": ["todo", "task", "agent"],
+  "author": "",
+  "license": "MIT"
+}
