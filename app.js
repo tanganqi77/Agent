@@ -1,6 +1,7 @@
 const taskInput = document.getElementById('taskInput');
 const addBtn = document.getElementById('addBtn');
 const taskList = document.getElementById('taskList');
+const emptyState = document.getElementById('emptyState');
 
 let tasks = [];
 
@@ -8,8 +9,8 @@ function loadTasks() {
   const saved = localStorage.getItem('tasks');
   if (saved) {
     tasks = JSON.parse(saved);
-    renderTasks();
   }
+  renderTasks();
 }
 
 function saveTasks() {
@@ -17,17 +18,26 @@ function saveTasks() {
 }
 
 function renderTasks() {
+  const hasTasks = tasks.length > 0;
+  emptyState.style.display = hasTasks ? 'none' : 'block';
+  
   taskList.innerHTML = '';
-  tasks.forEach((task, index) => {
-    const li = document.createElement('li');
-    li.className = `task-item ${task.completed ? 'completed' : ''}`;
-    li.innerHTML = `
-      <span class="task-text">${task.text}</span>
-      <button class="delete-btn" data-index="${index}">×</button>
-    `;
-    li.addEventListener('click', () => toggleComplete(index));
-    taskList.appendChild(li);
-  });
+  
+  if (hasTasks) {
+    tasks.forEach((task, index) => {
+      const li = document.createElement('li');
+      li.className = `task-item ${task.completed ? 'completed' : ''}`;
+      li.innerHTML = `
+        <span class="task-text">${task.text}</span>
+        <button class="delete-btn" data-index="${index}">×</button>
+      `;
+      li.addEventListener('click', () => toggleComplete(index));
+      taskList.appendChild(li);
+    });
+  } else {
+    taskList.appendChild(emptyState);
+    emptyState.style.display = 'block';
+  }
 }
 
 function addTask() {

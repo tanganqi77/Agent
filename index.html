@@ -3,17 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>极简待办智能体</title>
+  <title>极简待办 - Todo Agent</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1>极简待办智能体</h1>
-    <div class="add-task">
-      <input type="text" id="taskInput" placeholder="输入待办任务...">
-      <button id="addBtn">添加</button>
+    <div class="header">
+      <h1>📝 极简待办</h1>
+      <p>让每一天都充实而有意义</p>
     </div>
-    <ul id="taskList"></ul>
+    <div class="todo-content">
+      <div class="input-group">
+        <input 
+          type="text" 
+          id="taskInput" 
+          placeholder="输入待办事项..." 
+          autocomplete="off"
+        >
+        <button id="addBtn">
+          <span>+</span>
+          <span>添加</span>
+        </button>
+      </div>
+      <ul id="taskList">
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 12 15 15 12"/>
+            <line x1="12" y1="22" x2="12" y2="15"/>
+          </svg>
+          <p>还没有待办事项</p>
+          <p style="font-size: 14px; margin-top: 4px;">添加一个开始你的高效之旅吧</p>
+        </div>
+      </ul>
+    </div>
   </div>
   <script src="app.js"></script>
 </body>
